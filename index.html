@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>3D_models.ua — 3D-друк під замовлення</title>
+<meta name="description" content="Каталог 3D-друкованих моделей під замовлення: антистреси, іграшки, декор. Накладений платіж, відправка за 1–3 дні по Україні.">
+<meta name="theme-color" content="#0d111e">
+<meta property="og:title" content="3D_models.ua — 3D-друк під замовлення">
+<meta property="og:description" content="Каталог 3D-друкованих моделей під замовлення: антистреси, іграшки, декор. Накладений платіж, відправка за 1–3 дні по Україні.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/logo-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Unbounded:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#catalog">Перейти до каталогу</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="#top">
+      <img src="img/logo-180.png" width="44" height="44" alt="Логотип 3D_models.ua">
+      <span>3D_models<b>.ua</b></span>
+    </a>
+    <nav class="nav" aria-label="Розділи сайту">
+      <a href="#catalog">Каталог</a>
+      <a href="#colors">Кольори</a>
+      <a href="#how">Як замовити</a>
+      <a href="#contacts">Контакти</a>
+    </nav>
+    <button class="cart-btn" id="cartBtn" type="button" aria-label="Відкрити кошик">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 5h2l2.2 10.2a1.5 1.5 0 0 0 1.5 1.2h7.6a1.5 1.5 0 0 0 1.5-1.2L20.4 8H7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.5" fill="currentColor"/><circle cx="17" cy="20" r="1.5" fill="currentColor"/></svg>
+      <span class="cart-word">Кошик</span>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1>Антистреси, іграшки й декор <em>з 3D-принтера</em></h1>
+        <p>Друкую під замовлення з PETG у Запоріжжі та надсилаю по всій Україні. Платите при отриманні або одразу переказом на картку.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#catalog">Обрати модель</a>
+          <a class="btn btn-ghost" id="heroTg" href="https://t.me/V1roze" target="_blank" rel="noopener">Написати в Telegram</a>
+        </div>
+      </div>
+      <figure class="printer">
+        <figcaption class="printer-top"><span class="dot" aria-hidden="true"></span>Таймлапс із мого принтера</figcaption>
+        <video id="heroVideo" muted playsinline preload="metadata" poster="img/v-vosmynizhka-tl.webp" aria-label="Відео друку моделі"></video>
+        <div class="layers" aria-hidden="true"><i id="heroBar"></i></div>
+        <button class="printer-item" id="heroItem" type="button">
+          <span id="heroName">Рухома восьминіжка</span>
+          <b id="heroPrice">60 грн</b>
+        </button>
+      </figure>
+    </div>
+    <ul class="wrap facts">
+      <li><b>Оплата на вибір</b><span>при отриманні або одразу</span></li>
+      <li><b>1–3 дні</b><span>до відправки</span></li>
+      <li><b>Нова пошта, Укрпошта</b><span>по всій Україні</span></li>
+      <li><b>24 моделі</b><span>від 29 грн</span></li>
+    </ul>
+  </section>
+
+  <section id="catalog" class="wrap section">
+    <h2>Каталог</h2>
+    <div class="toolbar">
+      <div class="chips" id="chips" role="group" aria-label="Категорії"></div>
+      <div class="tools">
+        <label class="vh" for="search">Пошук за назвою</label>
+        <input id="search" type="search" placeholder="Пошук: дракон, спінер…" autocomplete="off">
+        <label class="vh" for="sort">Сортування</label>
+        <select id="sort">
+          <option value="rec">Спочатку цікаві</option>
+          <option value="up">Спочатку дешевші</option>
+          <option value="down">Спочатку дорожчі</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>Нічого не знайшлося. Спробуйте інше слово або оберіть «Усі».</p>
+    <noscript><p class="empty">Щоб побачити каталог, увімкніть JavaScript у браузері.</p></noscript>
+  </section>
+
+  <section id="colors" class="wrap section">
+    <h2>Кольори пластику</h2>
+    <p class="lead">Це котушки PETG, з яких я друкую. Колір обираєте в картці товару.</p>
+    <div class="colors-grid">
+      <ul class="swatches" id="swatchList"></ul>
+      <video class="spool" muted loop playsinline preload="none" poster="img/v-filament-1.webp" data-auto src="video/filament-1.mp4" aria-label="Жовтий, білий і бірюзовий пластик"></video>
+      <video class="spool" muted loop playsinline preload="none" poster="img/v-filament-2.webp" data-auto src="video/filament-2.mp4" aria-label="Рожевий, сріблясто-сірий і чорний пластик"></video>
+    </div>
+  </section>
+
+  <section id="how" class="wrap section">
+    <h2>Як замовити</h2>
+    <ol class="steps">
+      <li><b>Оберіть модель</b><span>Відкрийте товар, виберіть колір і кількість та додайте в кошик.</span></li>
+      <li><b>Заповніть дані для доставки</b><span>Ім'я, телефон, місто й відділення Нової пошти або індекс Укрпошти.</span></li>
+      <li><b>Отримайте посилку</b><span>Друкую й відправляю за 1–3 дні. Оплата накладеним платежем або одразу переказом на картку, доставка за тарифами перевізника.</span></li>
+    </ol>
+  </section>
+
+  <section id="contacts" class="wrap section contacts">
+    <div class="contacts-head">
+      <img src="img/logo.png" width="180" height="180" alt="" loading="lazy">
+      <div>
+        <h2>Контакти</h2>
+        <p class="lead">Маєте питання про модель, розмір чи колір? Напишіть мені.</p>
+        <p class="seller">Продавець: <b id="sellerName">Сивко Марк Іванович</b></p>
+      </div>
+    </div>
+    <ul class="links">
+      <li class="link-main" id="botItem" hidden>
+        <a id="botLink" href="https://t.me/V1roze" target="_blank" rel="noopener"><b>Замовити в Telegram-боті</b><span id="botName"></span></a>
+      </li>
+      <li class="link-main">
+        <a data-tg href="https://t.me/V1roze" target="_blank" rel="noopener"><b>Написати в Telegram</b><span>@V1roze</span></a>
+      </li>
+      <li class="phone">
+        <div><b>Телефон</b><span class="sel" id="phoneText">066 424 76 13</span></div>
+        <div class="phone-actions">
+          <a class="btn btn-ghost btn-sm" href="tel:+380664247613">Подзвонити</a>
+          <button class="btn btn-ghost btn-sm" type="button" id="copyPhone">Копіювати</button>
+        </div>
+      </li>
+      <li class="mail">
+        <div><b>Пошта</b><span class="sel" id="mailText">sivkomark501@gmail.com</span></div>
+        <div class="phone-actions">
+          <a class="btn btn-ghost btn-sm" id="mailLink" href="mailto:sivkomark501@gmail.com">Написати</a>
+          <button class="btn btn-ghost btn-sm" type="button" id="copyMail">Копіювати</button>
+        </div>
+      </li>
+      <li><a href="https://t.me/models_3D_printing" target="_blank" rel="noopener"><b>Telegram-канал</b><span>models_3D_printing</span></a></li>
+      <li><a href="https://www.instagram.com/3d_modals.ua" target="_blank" rel="noopener"><b>Instagram</b><span>3d_modals.ua</span></a></li>
+      <li><a href="https://www.tiktok.com/@3d_model.ua" target="_blank" rel="noopener"><b>TikTok</b><span>@3d_model.ua</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap"><span>3D_models.ua · <span id="footSeller">Сивко Марк Іванович</span></span><span>3D-друк під замовлення, Запоріжжя</span></div>
+</footer>
+
+<button class="float-cart" id="floatCart" type="button" hidden>
+  <span id="floatText">Кошик</span><b id="floatSum">0 грн</b>
+</button>
+
+<dialog id="productDlg" class="dlg dlg-product" aria-labelledby="pName">
+  <button class="close" type="button" data-close aria-label="Закрити">×</button>
+  <div class="product">
+    <div class="gallery">
+      <div class="track" id="track" tabindex="0" aria-label="Фото та відео товару"></div>
+      <button class="arrow prev" type="button" id="prev" aria-label="Попереднє фото">‹</button>
+      <button class="arrow next" type="button" id="next" aria-label="Наступне фото">›</button>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+    <form class="info" id="buyForm" novalidate>
+      <h2 id="pName"></h2>
+      <p class="price" id="pPrice"></p>
+      <div id="pDesc" class="desc"></div>
+      <dl class="specs" id="pSpecs"></dl>
+      <div id="pOptions"></div>
+      <div class="buy-wrap">
+      <p class="error" id="pError" role="alert" hidden></p>
+      <div class="added" id="added" role="status" hidden>
+        <span>Додано в кошик.</span>
+        <button class="btn btn-ghost btn-sm" type="button" id="goCart">Перейти в кошик</button>
+      </div>
+      <div class="buy-row">
+        <div class="qty">
+          <button type="button" id="qMinus" aria-label="Менше">−</button>
+          <label class="vh" for="pQty">Кількість</label>
+          <input id="pQty" type="number" inputmode="numeric" min="1" max="99" value="1">
+          <button type="button" id="qPlus" aria-label="Більше">+</button>
+        </div>
+        <button class="btn btn-primary grow" type="submit" id="addBtn">Додати в кошик</button>
+      </div>
+      </div>
+      <div class="sub-actions">
+        <a id="askTg" target="_blank" rel="noopener" href="https://t.me/V1roze">Запитати про товар у Telegram</a>
+        <button type="button" class="linkish" id="shareBtn">Копіювати посилання на товар</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<dialog id="cartDlg" class="dlg dlg-side" aria-labelledby="cartTitle">
+  <button class="close" type="button" data-close aria-label="Закрити">×</button>
+  <h2 id="cartTitle">Кошик</h2>
+  <div id="cartItems"></div>
+  <div id="cartEmpty" class="cart-empty">
+    <p>У кошику поки порожньо.</p>
+    <button class="btn btn-primary" type="button" data-close>Дивитися каталог</button>
+  </div>
+  <div id="cartFoot" class="cart-foot" hidden>
+    <p class="total"><span>Разом</span><b id="cartTotal"></b></p>
+    <p class="muted">Доставка оплачується окремо за тарифами перевізника.</p>
+    <button class="btn btn-primary wide" type="button" id="checkoutBtn">Оформити замовлення</button>
+  </div>
+</dialog>
+
+<dialog id="orderDlg" class="dlg dlg-order" aria-labelledby="orderTitle">
+  <button class="close" type="button" data-close aria-label="Закрити">×</button>
+
+  <form id="orderForm" novalidate>
+    <h2 id="orderTitle">Оформлення замовлення</h2>
+    <div class="summary" id="orderSummary"></div>
+
+    <fieldset>
+      <legend>Хто отримує</legend>
+      <div class="field"><label for="f-last">Прізвище</label><input id="f-last" name="last" autocomplete="family-name" required></div>
+      <div class="field"><label for="f-first">Ім'я</label><input id="f-first" name="first" autocomplete="given-name" required></div>
+      <div class="field"><label for="f-middle">По батькові <small>необов'язково</small></label><input id="f-middle" name="middle" autocomplete="additional-name"></div>
+      <div class="field"><label for="f-phone">Телефон</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0XX XXX XX XX" required></div>
+      <div class="field full"><label for="f-nick">Нік у Telegram чи Instagram <small>необов'язково</small></label><input id="f-nick" name="nick" autocomplete="off" autocapitalize="off"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Куди відправити</legend>
+      <div class="seg full" role="radiogroup" aria-label="Служба доставки">
+        <label><input type="radio" name="carrier" value="np" id="c-np" checked><span>Нова пошта</span></label>
+        <label><input type="radio" name="carrier" value="up" id="c-up"><span>Укрпошта</span></label>
+      </div>
+      <div class="seg full" role="radiogroup" aria-label="Спосіб отримання" id="npType">
+        <label><input type="radio" name="nptype" value="branch" id="t-branch" checked><span>Відділення</span></label>
+        <label><input type="radio" name="nptype" value="locker" id="t-locker"><span>Поштомат</span></label>
+        <label><input type="radio" name="nptype" value="courier" id="t-courier"><span>Кур'єр</span></label>
+      </div>
+      <div class="field"><label for="f-region">Область</label><select id="f-region" name="region" required><option value="">Оберіть область</option></select></div>
+      <div class="field"><label for="f-city">Місто або село</label><input id="f-city" name="city" autocomplete="address-level2" required></div>
+      <div class="field full" id="zipField" hidden><label for="f-zip">Поштовий індекс</label><input id="f-zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="5 цифр"></div>
+      <div class="field full"><label for="f-point" id="pointLabel">Номер відділення</label><input id="f-point" name="point" autocomplete="off"></div>
+      <div class="field full"><label for="f-note">Коментар <small>необов'язково</small></label><textarea id="f-note" name="note" rows="2" maxlength="600"></textarea></div>
+    </fieldset>
+
+    <div class="hp" aria-hidden="true"><label for="f-extra">Не заповнюйте це поле</label><input id="f-extra" name="extra" tabindex="-1" autocomplete="off"></div>
+
+    <fieldset id="payFs">
+      <legend>Оплата</legend>
+      <div class="seg pay-seg full" role="radiogroup" aria-label="Спосіб оплати">
+        <label><input type="radio" name="pay" value="cod" id="pay-cod" checked><span>Накладений платіж<small>платите при отриманні</small></span></label>
+        <label><input type="radio" name="pay" value="card" id="pay-card"><span>Оплатити одразу<small>переказом на картку</small></span></label>
+      </div>
+    </fieldset>
+    <p class="pay" id="payNote"></p>
+    <p class="error" id="orderError" role="alert" hidden></p>
+    <button class="btn btn-primary wide" type="submit" id="submitBtn">Підтвердити замовлення</button>
+  </form>
+
+  <div id="orderDone" hidden>
+    <h2 id="doneTitle" tabindex="-1"></h2>
+    <p id="doneText"></p>
+    <p class="order-no">Номер замовлення <b id="doneNo" class="sel"></b></p>
+    <div class="paybox" id="donePay" hidden>
+      <h3>Переказ на картку</h3>
+      <dl class="specs">
+        <dt>Картка</dt><dd><span class="sel card-num" id="donePayCard"></span></dd>
+        <dt>Одержувач</dt><dd id="donePayHolder"></dd>
+        <dt>Сума</dt><dd id="donePaySum"></dd>
+      </dl>
+      <div class="pay-actions">
+        <button class="btn btn-ghost btn-sm" type="button" id="copyCard">Копіювати номер картки</button>
+        <a class="btn btn-primary btn-sm" id="donePayTg" target="_blank" rel="noopener" href="https://t.me/V1roze">Надіслати підтвердження оплати</a>
+      </div>
+      <p class="muted">Після переказу надішліть скріншот оплати в Telegram із номером замовлення. Відправлення після зарахування оплати.</p>
+    </div>
+    <div class="done-actions">
+      <a class="btn btn-primary" id="doneTg" target="_blank" rel="noopener" href="https://t.me/V1roze">Надіслати в Telegram</a>
+      <button class="btn btn-ghost" type="button" id="doneCopy">Копіювати текст</button>
+    </div>
+    <label class="vh" for="doneMessage">Текст замовлення</label>
+    <textarea id="doneMessage" rows="10" readonly></textarea>
+    <button class="linkish" type="button" id="doneClose">Очистити кошик і повернутися до каталогу</button>
+  </div>
+</dialog>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
